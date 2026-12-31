@@ -1,0 +1,86 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @openstreetmap/id@2.44.0-dev test:once
+> vitest run --no-isolate test/spec/ui/fields/address.js
+
+
+ RUN  v5.1.2 /workspace/scratch/a1a837269204/id-13506
+
+7:31:32 PM [vite] (client) warning: invalid import "../${url}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /workspace/scratch/a1a837269204/id-13506/modules/core/file_fetcher.ts
+ ❯ test/spec/ui/fields/address.js (6 tests | 5 failed) 90ms
+   ❯ iD.uiFieldAddress (6)
+     × shows the current addr:street tag for the same displayed value 49ms
+     × shows the current addr:place tag for the same displayed value 6ms
+     × updates the indicator when the tags change and clears it when empty 4ms
+     × shows the tag used by a typed value without changing the tagging logic 8ms
+     × does not show a specific tag for mixed values 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/spec/ui/fields/address.js > iD.uiFieldAddress > shows the current addr:street tag for the same displayed value
+ FAIL  test/spec/ui/fields/address.js > iD.uiFieldAddress > shows the current addr:place tag for the same displayed value
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ Selection.selection_text [as text] node_modules/d3-selection/dist/d3-selection.mjs:664:20
+ ❯ test/spec/ui/fields/address.js:37:46
+     35|         address.tags({ ['addr:' + type]: 'Example' });
+     36|         expect(input.property('value')).toBe('Example');
+     37|         expect(selection.select('.addr-tag').text()).toBe('addr:' + ty…
+       |                                              ^
+     38|         expect(input.attr('aria-label')).toBe(type);
+     39|         expect(input.node().parentNode.nextElementSibling.textContent)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/spec/ui/fields/address.js > iD.uiFieldAddress > updates the indicator when the tags change and clears it when empty
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ Selection.selection_text [as text] node_modules/d3-selection/dist/d3-selection.mjs:664:20
+ ❯ test/spec/ui/fields/address.js:44:46
+     42|     it('updates the indicator when the tags change and clears it when …
+     43|         address.tags({ 'addr:place': 'Example' });
+     44|         expect(selection.select('.addr-tag').text()).toBe('addr:place'…
+       |                                              ^
+     45|         address.tags({ 'addr:street': 'Example' });
+     46|         expect(selection.select('.addr-tag').text()).toBe('addr:street…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/spec/ui/fields/address.js > iD.uiFieldAddress > shows the tag used by a typed value without changing the tagging logic
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ Selection.selection_text [as text] node_modules/d3-selection/dist/d3-selection.mjs:664:20
+ ❯ test/spec/ui/fields/address.js:56:46
+     54|         address.on('change', onChange);
+     55|         input.property('value', 'Example').dispatch('input');
+     56|         expect(selection.select('.addr-tag').text()).toBe('addr:street…
+       |                                              ^
+     57|         expect(onChange).toHaveBeenCalledWith(expect.objectContaining(…
+     58|         input.property('value', '').dispatch('input');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/spec/ui/fields/address.js > iD.uiFieldAddress > does not show a specific tag for mixed values
+AssertionError: expected null to be 'street / place' // Object.is equality
+
+- Expected:
+"street / place"
+
++ Received:
+null
+
+ ❯ test/spec/ui/fields/address.js:73:42
+     71|         address.tags({ 'addr:street': ['A', 'B'] });
+     72|         expect(selection.selectAll('.addr-tag').size()).toBe(0);
+     73|         expect(input.attr('aria-label')).toBe('street / place');
+       |                                          ^
+     74|     });
+     75| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  19:31:31
+   Duration  2.18s (environment 40%, setup 29%, transform 26%, tests 5%)
+

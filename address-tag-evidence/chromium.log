@@ -1,0 +1,5 @@
+before [] 2
+after ['addr:street', 'addr:place'] 2
+options ['Street Name', 'Locality']
+change [{'type': 'street', 'tags': {'addr:place': None, 'addr:street': 'Locality', 'addr:housenumber': '10', 'addr:postcode': None, 'addr:city': 'Sofia'}, 'onInput': None}, {'type': 'street', 'tags': {'addr:street': None, 'addr:place': 'Locality', 'addr:housenumber': '10', 'addr:postcode': None, 'addr:city': 'Sofia'}, 'onInput': None}]
+Chromium interactive check passed

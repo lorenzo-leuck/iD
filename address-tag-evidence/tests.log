@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @openstreetmap/id@2.44.0-dev test:once
+> vitest run --no-isolate
+
+
+ RUN  v5.1.2 /workspace/scratch/a1a837269204/id-13506
+
+7:29:35 PM [vite] (client) warning: invalid import "../${url}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /workspace/scratch/a1a837269204/id-13506/modules/core/file_fetcher.ts
+
+ Test Files  140 passed | 4 skipped (144)
+      Tests  2325 passed | 9 skipped | 6 todo (2340)
+   Start at  19:29:33
+   Duration  5.03s (environment 83%, tests 9%, transform 4%, setup 3%)
+
